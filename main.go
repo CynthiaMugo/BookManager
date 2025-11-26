@@ -1,31 +1,58 @@
 package main
 
 import (
-    // "fmt"
-    "github.com/CynthiaMugo/BookManager/books"
-    "github.com/CynthiaMugo/BookManager/utils"
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/CynthiaMugo/BookManager/books"
 )
 
 func main() {
-    utils.Welcome()
+	reader := bufio.NewReader(os.Stdin)
 
-    // Add some books
-    books.AddBook(books.Book{ID: 1, Title: "Dune", Author: "Frank Herbert", Year: 1965})
-    books.AddBook(books.Book{ID: 2, Title: "1984", Author: "George Orwell", Year: 1949})
-    books.AddBook(books.Book{ID: 3, Title: "Mistborn", Author: "Brandon Sanderson", Year: 2006})
+	fmt.Println("Welcome to BookManager CLI")
+	fmt.Println("Type a command: add, list, delete, exit")
+	fmt.Println("------------------------------------------")
 
-    utils.PrintSeparator()
-    
-    // List all books
-    books.ListBooks()
+	for {
+		fmt.Print("\n> ")
+		input, _ := reader.ReadString('\n')
+		command := strings.TrimSpace(strings.ToLower(input))
 
-    utils.PrintSeparator()
+		switch command {
+		case "add":
+			handleAdd(reader)
+		case "list":
+			books.ListBooks()
+		case "delete":
+			handleDelete(reader)
+		case "exit":
+			fmt.Println("Goodbye!")
+			return
+		default:
+			fmt.Println("Unknown command. Try: add, list, delete, exit")
+		}
+	}
+}
 
-    // Delete a book
-    books.DeleteBook(2)
+func handleAdd(reader *bufio.Reader) {
+	fmt.Print("Enter book title: ")
+	title, _ := reader.ReadString('\n')
+	title = strings.TrimSpace(title)
 
-    utils.PrintSeparator()
+	fmt.Print("Enter author: ")
+	author, _ := reader.ReadString('\n')
+	author = strings.TrimSpace(author)
 
-    // List books again to see the update
-    books.ListBooks()
+	books.AddBook(title, author)
+}
+
+func handleDelete(reader *bufio.Reader) {
+	fmt.Print("Enter book title to delete: ")
+	title, _ := reader.ReadString('\n')
+	title = strings.TrimSpace(title)
+
+	books.DeleteBook(title)
 }

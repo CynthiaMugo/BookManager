@@ -2,39 +2,37 @@ package books
 
 import "fmt"
 
-// Book struct
 type Book struct {
-    ID     int
-    Title  string
-    Author string
-    Year   int
+	Title  string
+	Author string
 }
 
-// Slice to hold all books
-var Library []Book
+var library []Book
 
-// Add a book
-func AddBook(b Book) {
-    Library = append(Library, b)
-    fmt.Println("Book added:", b.Title)
+func AddBook(title, author string) {
+	library = append(library, Book{Title: title, Author: author})
+	fmt.Println("Book added successfully!")
 }
 
-// List all books
 func ListBooks() {
-    fmt.Println("Library contains:")
-    for _, b := range Library {
-        fmt.Printf("ID: %d | %s by %s (%d)\n", b.ID, b.Title, b.Author, b.Year)
-    }
+	if len(library) == 0 {
+		fmt.Println("No books found.")
+		return
+	}
+
+	fmt.Println("\n Your Library:")
+	for _, book := range library {
+		fmt.Printf("- %s by %s\n", book.Title, book.Author)
+	}
 }
 
-// Delete a book by ID
-func DeleteBook(id int) {
-    for i, b := range Library {
-        if b.ID == id {
-            Library = append(Library[:i], Library[i+1:]...)
-            fmt.Println("Deleted book:", b.Title)
-            return
-        }
-    }
-    fmt.Println("Book not found with ID:", id)
+func DeleteBook(title string) {
+	for i, book := range library {
+		if book.Title == title {
+			library = append(library[:i], library[i+1:]...)
+			fmt.Println("Book deleted")
+			return
+		}
+	}
+	fmt.Println("Book not found.")
 }
