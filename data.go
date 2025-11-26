@@ -2,41 +2,27 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
+
+	"github.com/CynthiaMugo/BookManager/books"
 )
 
-// File where we save the books
 const dataFile = "books.json"
 
 // LoadBooks loads book data from JSON file
-func LoadBooks() []Book {
+func LoadBooks() []books.Book {
 	file, err := os.ReadFile(dataFile)
 	if err != nil {
-		// If file doesn't exist, return empty list
-		return []Book{}
+		return []books.Book{}
 	}
 
-	var books []Book
-	err = json.Unmarshal(file, &books)
-	if err != nil {
-		fmt.Println("Error reading JSON:", err)
-		return []Book{}
-	}
-
-	return books
+	var list []books.Book
+	json.Unmarshal(file, &list)
+	return list
 }
 
 // SaveBooks saves the books slice to JSON file
-func SaveBooks(books []Book) {
-	data, err := json.MarshalIndent(books, "", "  ")
-	if err != nil {
-		fmt.Println("Error encoding JSON:", err)
-		return
-	}
-
-	err = os.WriteFile(dataFile, data, 0644)
-	if err != nil {
-		fmt.Println("Error writing file:", err)
-	}
+func SaveBooks(list []books.Book) {
+	data, _ := json.MarshalIndent(list, "", "  ")
+	os.WriteFile(dataFile, data, 0644)
 }

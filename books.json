@@ -6,7 +6,27 @@
   },
   {
     "id": 2,
-    "title": "The davinci Code",
+    "title": "The Alchemist",
     "author": "Paulo Coelho"
+  },
+  {
+    "id": 3,
+    "title": "The winner stands alone",
+    "author": "Paulo Coelho"
+  },
+  {
+    "id": 5,
+    "title": "Bonded in Death",
+    "author": "J.D Robb"
+  },
+  {
+    "id": 5,
+    "title": "The Angel of the Dark",
+    "author": "Tilly Bagshawe"
+  },
+  {
+    "id": 6,
+    "title": "A Tangled Web",
+    "author": "Judith Michaels"
   }
 ]
